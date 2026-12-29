@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="582.48pt" height="336.33pt" viewBox="0 0 582.48 336.33" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T18:07:20.840974</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 336.33 
+L 582.48 336.33 
+L 582.48 0 
+L 0 0 
+z
+" style="fill: #13263a"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 464.22 224.8524 
+C 484.345733 224.8524 503.649877 216.907949 517.880919 202.76872 
+C 532.111962 188.629491 540.108 169.449889 540.108 149.454 
+C 540.108 129.458111 532.111962 110.278509 517.880919 96.13928 
+C 503.649877 82.000051 484.345733 74.0556 464.22 74.0556 
+C 444.094267 74.0556 424.790123 82.000051 410.559081 96.13928 
+C 396.328038 110.278509 388.332 129.458111 388.332 149.454 
+C 388.332 169.449889 396.328038 188.629491 410.559081 202.76872 
+C 424.790123 216.907949 444.094267 224.8524 464.22 224.8524 
+L 464.22 224.8524 
+z
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #e5ac58; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 464.22 85.1436 
+L 464.22 78.4908 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 496.584 93.75956 
+L 499.932 87.998066 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 520.276092 117.2988 
+L 526.074998 113.9724 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 528.948 149.454 
+L 535.644 149.454 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 520.276092 181.6092 
+L 526.074998 184.9356 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 496.584 205.14844 
+L 499.932 210.909934 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 464.22 213.7644 
+L 464.22 220.4172 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 431.856 205.14844 
+L 428.508 210.909934 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 408.163908 181.6092 
+L 402.365002 184.9356 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 399.492 149.454 
+L 392.796 149.454 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 408.163908 117.2988 
+L 402.365002 113.9724 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 431.856 93.75956 
+L 428.508 87.998066 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #bdd4e4; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 464.22 94.5684 
+L 464.22 149.454 
+L 499.932 172.1844 
+" clip-path="url(#pa028017f18)" style="fill: none; stroke: #e5ac58; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #90d4d3" x="34.56" y="44.118" transform="rotate(-0 34.56 44.118)">ATLAS / RESEARCH NOTE 01</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 34px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(34.56 102.521981)">Can time be a</text>
+    <text style="font-weight: 700; font-size: 34px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(34.56 140.594544)">security control?</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 18px; font-family: 'DejaVu Sans'; fill: #bdd4e4" transform="translate(34.56 203.663644)">Continuous authorization</text>
+    <text style="font-size: 18px; font-family: 'DejaVu Sans'; fill: #bdd4e4" transform="translate(34.56 223.819706)">+ risk-adaptive execution</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #bdd4e4" x="34.56" y="297.4788" transform="rotate(-0 34.56 297.4788)">SUMIT MUKHERJEE  |  INDEPENDENT SECURITY ARCHITECTURE RESEARCH</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa028017f18">
+   <rect x="12.24" y="12.24" width="558" height="311.85"/>
+  </clipPath>
+ </defs>
+</svg>
