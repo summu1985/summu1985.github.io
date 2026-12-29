@@ -1,4 +1,5 @@
 ---
+import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { Content as Article } from '../../../content/atlas-week-1.md';
 
@@ -30,7 +31,10 @@ const articleDescription = 'An independent exploration of execution-time securit
       <a href="/#speaking">Speaking</a>
       <a href="/#about">About</a>
     </nav>
-    <a class="header-cta" href="mailto:sumit.mckv@gmail.com">Connect</a>
+    <div class="header-actions">
+      <a class="header-cta newsletter-nav" href="#newsletter">Subscribe</a>
+      <a class="header-cta" href="mailto:sumit.mckv@gmail.com">Connect</a>
+    </div>
   </header>
 
   <main id="top">
@@ -65,6 +69,8 @@ const articleDescription = 'An independent exploration of execution-time securit
     <section class="section shell article-shell" id="analysis">
       <div class="article-copy"><Article /></div>
     </section>
+
+    <NewsletterSignup />
 
     <section class="section shell related-research">
       <div class="section-heading">
