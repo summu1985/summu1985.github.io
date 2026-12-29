@@ -14,10 +14,53 @@ const { title = 'Sumit Mukherjee', description = 'Solutions Architect focused on
   </head>
   <body>
     <slot />
+    <div class="shell page-visit-footer">
+      <span class="visitor-count">
+        <span class="visitor-dot" aria-hidden="true"></span>
+        <span id="page-visit-count" aria-live="polite">Page visits: —</span>
+      </span>
+    </div>
     <!-- GoatCounter analytics, shared by all rendered pages. -->
     <script is:inline
       data-goatcounter="https://summu1985.goatcounter.com/count"
       async
       src="https://gc.zgo.at/count.js"></script>
+    <script is:inline>
+      (async () => {
+        const counter = document.getElementById('page-visit-count');
+        if (!counter) return;
+
+        try {
+          const path = location.pathname.replace(/\/+$/, '') || '/';
+          const response = await fetch(
+            'https://summu1985.goatcounter.com/counter/' + encodeURIComponent(path) + '.json'
+          );
+          const data = await response.json();
+          const count = data.count;
+
+          // GoatCounter returns a zero-count JSON response with 404 for unseen paths.
+          if ((!response.ok && !(response.status === 404 && count === '0')) ||
+              typeof count !== 'string' || !/^[0-9][0-9,\s]*$/.test(count)) {
+            throw new Error('Page count unavailable');
+          }
+
+          counter.textContent = 'Page visits: ' + count;
+        } catch {
+          counter.textContent = 'Page visits: —';
+        }
+      })();
+    </script>
   </body>
 </html>
+
+<style>
+  .page-visit-footer {
+    padding-bottom: 24px;
+    text-align: right;
+    font-size: 13px;
+  }
+
+  @media (max-width: 680px) {
+    .page-visit-footer { text-align: left; }
+  }
+</style>
