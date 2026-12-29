@@ -7,6 +7,19 @@ const articleDescription = 'An independent exploration of execution-time securit
 ---
 
 <BaseLayout title={`${articleTitle} | Sumit Mukherjee`} description={articleDescription}>
+  <Fragment slot="head">
+  <link rel="canonical" href="https://summu1985.github.io/research/atlas-week-1/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content={articleTitle} />
+  <meta property="og:description" content={articleDescription} />
+  <meta property="og:url" content="https://summu1985.github.io/research/atlas-week-1/" />
+  <meta property="og:image" content="https://summu1985.github.io/research/atlas-week-1/assets/05_social_cover.png" />
+  <meta property="og:image:alt" content="ATLAS: Can Time Be a Security Control?" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={articleTitle} />
+  <meta name="twitter:description" content={articleDescription} />
+  <meta name="twitter:image" content="https://summu1985.github.io/research/atlas-week-1/assets/05_social_cover.png" />
+</Fragment>
   <header class="site-header">
     <a class="brand" href="/">SM</a>
     <nav aria-label="Main navigation">

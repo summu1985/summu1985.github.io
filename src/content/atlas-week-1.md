@@ -9,7 +9,7 @@ When a financial institution discovers suspicious activity, the immediate priori
 
 On 19 December 2026, Bank of Maharashtra acknowledged a cybersecurity incident in an exchange filing [1]. Investigative reporting subsequently described approximately ₹92.54 crore in unauthorized transfers and concerns about payment verification controls [2]. This is a reported gross transfer amount, not confirmed permanent financial loss. The complete root cause and initial access mechanism remain uncertain.
 
-Separately, Bank of India disclosed suspected credential compromise on 24 December and temporarily suspended fund transfers and beneficiary additions across digital channels [3]. Reporting on CSB Bank described unauthorized transactions and a temporary service suspension followed by restoration [4]. The CSB primary disclosure was not independently retrieved for this analysis.
+Separately, Bank of India disclosed suspected credential compromise on 24 December and temporarily suspended fund transfers and beneficiary additions across digital channels [3]. CSB Bank disclosed on 24 December 2026 that it had detected unauthorized transactions in certain customer accounts, suspected to be linked to a cyber incident. Certain digital banking services were temporarily suspended and subsequently restored. The bank reported no material impact on its financial position [4].
 
 These incidents should not be treated as a single campaign. CERT-In's October and November advisories provide wider context on payment interface abuse and AI-assisted financial threats [5,6], but do not establish AI involvement in any of the three named incidents.
 
@@ -271,7 +271,7 @@ The following files contain the synthetic experiment outputs supporting this art
 [1] [Bank of Maharashtra official exchange disclosure, 19 Dec 2026](https://nsearchives.nseindia.com/corporate/MAHABANK_19122026140726_LettertoSE_Cyber_breach_incident_19122026.pdf)  
 [2] [Indian Express, preliminary investigation reporting, 22 Dec 2026](https://indianexpress.com/article/cities/pune/bank-of-maharashtra-92-crore-cyber-heist-tmpos-id-breached-maker-checker-bcci-mrrda-sumeet-facilities-11017103/)  
 [3] [Bank of India official disclosure, 24 Dec 2026](https://nsearchives.nseindia.com/corporate/BANKINDIA2_24122026194751_SKM_36726122414200.pdf)  
-[4] [Business Standard, CSB Bank, 24 Dec 2026](https://www.business-standard.com/industry/banking/csb-bank-detects-unauthorised-transactions-in-suspected-cyber-incident-126122401112_1.html)  
+[4] [CSB Bank official exchange disclosure, 24 Dec 2026](https://nsearchives.nseindia.com/corporate/CSBBANK_24122026173012_BSENSEReg30Intimation24122026f.pdf)csb-bank-detects-unauthorised-transactions-in-suspected-cyber-incident-126122401112_1.html)  
 [5] [CERT-In CIAD-2026-0046](https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0046&pageid=PUBVLNOTES02)  
 [6] [CERT-In CIAD-2026-0058](https://cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0058&pageid=PUBVLNOTES02)  
 [7] [NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)  
