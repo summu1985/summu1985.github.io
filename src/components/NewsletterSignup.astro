@@ -1,0 +1,143 @@
+---
+// Keep all provider-specific signup settings together.
+// Provider configuration: update this block when moving to another newsletter service.
+const username = 'security-at-machine-scale';
+
+const newsletter = {
+  provider: 'Buttondown',
+  formAction: `https://buttondown.com/api/emails/embed-subscribe/${username}`,
+  subscribePage: `https://buttondown.com/${username}`,
+  privacyPolicy: 'https://buttondown.com/legal/privacy',
+  hiddenFields: { embed: '1' },
+};
+---
+<section class="section shell newsletter-section" id="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-card">
+    <div class="newsletter-copy">
+      <div class="section-label">RESEARCH NEWSLETTER</div>
+      <h2 id="newsletter-title">Security at Machine Scale.</h2>
+      <p>Get my latest security research, architecture perspectives and practical insights on emerging technologies, delivered directly to your inbox.</p>
+    </div>
+    <div class="newsletter-form-panel">
+      <form action={newsletter.formAction} method="post" class="newsletter-form" aria-describedby="newsletter-privacy">
+        <label for="newsletter-email">Email address</label>
+        <div class="newsletter-controls">
+          <input id="newsletter-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          {Object.entries(newsletter.hiddenFields).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
+          <button class="button primary" type="submit">Subscribe</button>
+        </div>
+        <p id="newsletter-privacy" class="newsletter-privacy">
+          Occasional emails from Sumit Mukherjee. Please confirm your subscription by email. Unsubscribe whenever you like.
+          Subscriber email addresses are processed by <a href={newsletter.privacyPolicy} target="_blank" rel="noopener noreferrer">{newsletter.provider}</a>.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .newsletter-section {
+    padding-block: 56px;
+    scroll-margin-top: 28px;
+  }
+  .newsletter-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 64px);
+    border: 1px solid rgba(11, 102, 82, .23);
+    border-radius: 18px;
+    padding: clamp(24px, 5vw, 52px);
+    background: linear-gradient(135deg, #eaf8f3 0%, #fff 75%);
+  }
+  .newsletter-copy h2 {
+    color: var(--text);
+    font-size: clamp(32px, 4.3vw, 49px);
+    line-height: 1.08;
+    margin: 12px 0 16px;
+  }
+  .newsletter-copy p {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 0;
+    max-width: 45ch;
+  }
+  .newsletter-form {
+    display: grid;
+    gap: 10px;
+  }
+  .newsletter-form label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .newsletter-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .newsletter-controls input[type="email"] {
+    width: 100%;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #8a9d98;
+    border-radius: 9px;
+    padding: 12px 14px;
+    min-height: 48px;
+    color: var(--text);
+    font: inherit;
+  }
+  .newsletter-controls input:focus-visible {
+    outline: 3px solid rgba(11, 102, 82, .24);
+    outline-offset: 2px;
+  }
+  .newsletter-controls button {
+    justify-content: center;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .newsletter-privacy {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .newsletter-privacy a {
+    color: var(--accent-2);
+    text-decoration: underline;
+  }
+  @media (max-width: 800px) {
+    .newsletter-card { grid-template-columns: 1fr; }
+    .newsletter-section { padding-block: 36px; }
+  }
+  @media (max-width: 440px) {
+    .newsletter-controls { grid-template-columns: 1fr; }
+  }
+</style>
+
+<style is:global>
+/* Newsletter CTA. Keep it visible even where the desktop nav is hidden. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+.header-actions .newsletter-nav {
+  color: var(--accent-2);
+  border: 1px solid var(--accent-strong);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 650;
+}
+.header-actions .newsletter-nav:hover,
+.header-actions .newsletter-nav:focus-visible {
+  color: #fff;
+  background: var(--accent-strong);
+}
+@media (max-width: 800px) {
+  .header-actions { gap: 12px; }
+}
+</style>

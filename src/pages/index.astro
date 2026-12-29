@@ -1,4 +1,5 @@
 ---
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const expertise = [
@@ -86,7 +87,10 @@ const speaking = [
       <a href="#speaking">Speaking</a>
       <a href="#about">About</a>
     </nav>
-    <a class="header-cta" href="mailto:sumit.mckv@gmail.com">Connect</a>
+    <div class="header-actions">
+      <a class="header-cta newsletter-nav" href="#newsletter">Subscribe</a>
+      <a class="header-cta" href="mailto:sumit.mckv@gmail.com">Connect</a>
+    </div>
   </header>
 
   <main id="top">
@@ -307,6 +311,8 @@ const speaking = [
         </a>
       </div>
     </section>
+
+    <NewsletterSignup />
 
     <section class="section shell" id="speaking">
       <div class="section-heading">
