@@ -271,7 +271,7 @@ The following files contain the synthetic experiment outputs supporting this art
 [1] [Bank of Maharashtra official exchange disclosure, 19 Dec 2026](https://nsearchives.nseindia.com/corporate/MAHABANK_19122026140726_LettertoSE_Cyber_breach_incident_19122026.pdf)  
 [2] [Indian Express, preliminary investigation reporting, 22 Dec 2026](https://indianexpress.com/article/cities/pune/bank-of-maharashtra-92-crore-cyber-heist-tmpos-id-breached-maker-checker-bcci-mrrda-sumeet-facilities-11017103/)  
 [3] [Bank of India official disclosure, 24 Dec 2026](https://nsearchives.nseindia.com/corporate/BANKINDIA2_24122026194751_SKM_36726122414200.pdf)  
-[4] [CSB Bank official exchange disclosure, 24 Dec 2026](https://nsearchives.nseindia.com/corporate/CSBBANK_24122026173012_BSENSEReg30Intimation24122026f.pdf)csb-bank-detects-unauthorised-transactions-in-suspected-cyber-incident-126122401112_1.html)  
+[4] [CSB Bank official exchange disclosure, 24 Dec 2026](https://nsearchives.nseindia.com/corporate/CSBBANK_24122026173012_BSENSEReg30Intimation24122026f.pdf)  
 [5] [CERT-In CIAD-2026-0046](https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0046&pageid=PUBVLNOTES02)  
 [6] [CERT-In CIAD-2026-0058](https://cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0058&pageid=PUBVLNOTES02)  
 [7] [NIST SP 800-207, Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)  
