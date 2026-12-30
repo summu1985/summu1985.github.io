@@ -260,6 +260,8 @@ The broader question is not whether enterprises should deliberately slow down pa
 
 ## Research data and references
 
+**Reproduce this study:** [ATLAS v0.2 on GitHub](https://github.com/summu1985/atlas-security-research/releases/tag/v0.2) includes the Python simulator, eight passing tests, synthetic results, reproducibility instructions, and citation metadata. [Browse the research repository](https://github.com/summu1985/atlas-security-research).
+
 The following files contain the synthetic experiment outputs supporting this article. They contain only aggregated or per-run simulation metrics, not customer records.
 
 - [Core experimental runs (CSV)](/research/atlas-week-1/data/runs.csv)
