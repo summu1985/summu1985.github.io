@@ -1,4 +1,5 @@
 ---
+import ArticleEngagement from "../../../components/ArticleEngagement.astro";
 import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
@@ -49,7 +50,7 @@ const sourceLinks = [
     </nav>
     <div class="header-actions">
       <a class="header-cta newsletter-nav" href="#newsletter">Subscribe</a>
-      <a class="header-cta" href="mailto:sumit.mckv@gmail.com">Connect</a>
+      <a class="header-cta" href="/#connect">Connect</a>
     </div>
   </header>
 
@@ -350,6 +351,8 @@ const sourceLinks = [
         This article is an independent professional analysis. References are included to distinguish source observations from my interpretation and architecture conclusions.
       </p>
     </section>
+
+    <ArticleEngagement title="Cybersecurity Is Becoming a Decision-Latency Problem" question="How do you measure security decision latency in your own environment?" newsletterHref="#newsletter" />
     <NewsletterSignup />
 
   </main>
