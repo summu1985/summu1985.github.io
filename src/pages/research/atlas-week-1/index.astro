@@ -1,4 +1,6 @@
 ---
+import ArticleEngagement from "../../../components/ArticleEngagement.astro";
+import ArticleDiscussion from "../../../components/ArticleDiscussion.astro";
 import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { Content as Article } from '../../../content/atlas-week-1.md';
@@ -33,7 +35,7 @@ const articleDescription = 'An independent exploration of execution-time securit
     </nav>
     <div class="header-actions">
       <a class="header-cta newsletter-nav" href="#newsletter">Subscribe</a>
-      <a class="header-cta" href="mailto:sumit.mckv@gmail.com">Connect</a>
+      <a class="header-cta" href="/#connect">Connect</a>
     </div>
   </header>
 
@@ -70,6 +72,9 @@ const articleDescription = 'An independent exploration of execution-time securit
       <div class="article-copy"><Article /></div>
     </section>
 
+
+    <ArticleEngagement title="Can Time Be a Security Control?" question="Where would you draw the line between transaction security and customer convenience?" newsletterHref="#newsletter" discussionUrl="https://lnkd.in/p/gfgj_Njg" />
+    <ArticleDiscussion />
     <NewsletterSignup />
 
     <section class="section shell related-research">
