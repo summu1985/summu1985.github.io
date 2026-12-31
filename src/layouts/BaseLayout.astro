@@ -1,6 +1,18 @@
 ---
 import '../styles/global.css';
-const { title = 'Sumit Mukherjee', description = 'Solutions Architect focused on cloud-native platforms, integration, virtualization, and software security.' } = Astro.props;
+// Existing legacy pages omit explicit props. Resolve page-specific metadata here;
+ // newer pages can override it with explicit title and description.
+const pageMeta: Record<string, {title: string; description: string}> = {
+  '/': {title:'Sumit Mukherjee | Cloud-Native Architecture & Security',description:'Solutions architect focused on cloud-native platforms, integration, virtualization and software security.'},
+  '/povs/consent-management/': {title:'From Consent Capture to Enforceable Compliance | Sumit Mukherjee',description:'Architecture for Indian banks to translate consent into runtime enforcement, revocation and audit evidence.'},
+  '/povs/8-hour-identity/': {title:'The 8-Hour Identity | Architecture POV | Sumit Mukherjee',description:'Just-in-time identity for temporary workers without permanent enterprise accounts.'},
+  '/povs/8-hour-identity/article/': {title:'The 8-Hour Identity | Full Article | Sumit Mukherjee',description:'Designing time-bound application access that exists only as long as the work does.'},
+  '/povs/datacenter-modernization/': {title:'Open Datacenter Modernization | Sumit Mukherjee',description:'A decision framework for workload placement, migration, economics and operating models.'},
+  '/research/cybersecurity-decision-latency/': {title:'Cybersecurity Is Becoming a Decision-Latency Problem | Sumit Mukherjee',description:'Why machine-scale security requires correlation, delegated authority and safer automation.'}
+};
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const defaults = pageMeta[path] ?? pageMeta['/'];
+const { title = defaults.title, description = defaults.description } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
