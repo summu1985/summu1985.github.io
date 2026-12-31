@@ -1,0 +1,67 @@
+---
+/*
+ * ATLAS-only Giscus pilot. Public per-repository/category configuration is
+ * supplied only after GitHub Discussions and the Giscus app have been approved.
+ * Do not display a broken widget or silently contact an external comment provider.
+ */
+const repoId = import.meta.env.PUBLIC_GISCUS_REPO_ID;
+const categoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID;
+const ready = Boolean(repoId && categoryId);
+---
+{ready && (
+  <section class="shell article-discussion" id="discussion" aria-labelledby="discussion-title">
+    <div class="discussion-card">
+      <div class="section-label">TECHNICAL DISCUSSION</div>
+      <h2 id="discussion-title">Share your perspective on ATLAS</h2>
+      <p>Questions, constructive critique and implementation experiences are welcome. Comments and reactions are public via GitHub Discussions. A GitHub account is required to participate.</p>
+      <button class="button secondary" type="button" data-giscus-load data-repo-id={repoId} data-category-id={categoryId}>Load comments and reactions</button>
+      <p class="privacy-note">Loading comments connects to <a href="https://giscus.app/" target="_blank" rel="noopener noreferrer">Giscus</a> and GitHub. Never post sensitive customer or employer information.</p>
+      <div id="giscus-thread" aria-live="polite"></div>
+    </div>
+  </section>
+)}
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-giscus-load]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const target = document.getElementById('giscus-thread');
+      if (!target || !button.dataset.repoId || !button.dataset.categoryId) return;
+      button.disabled = true;
+      button.textContent = 'Loading discussion…';
+      const script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      const attrs = {
+        'data-repo': 'summu1985/summu1985.github.io',
+        'data-repo-id': button.dataset.repoId,
+        'data-category': 'Announcements',
+        'data-category-id': button.dataset.categoryId,
+        'data-mapping': 'pathname',
+        'data-strict': '1',
+        'data-reactions-enabled': '1',
+        'data-emit-metadata': '0',
+        'data-input-position': 'top',
+        'data-theme': 'preferred_color_scheme',
+        'data-lang': 'en',
+        'data-loading': 'lazy',
+        crossorigin: 'anonymous'
+      };
+      Object.entries(attrs).forEach(([name,value]) => script.setAttribute(name,value));
+      script.async = true;
+      script.addEventListener('load', () => { button.hidden = true; });
+      script.addEventListener('error', () => {
+        script.remove();
+        button.disabled = false;
+        button.textContent = 'Retry comments';
+      });
+      target.appendChild(script);
+    });
+  });
+</script>
+<style>
+  .article-discussion { max-width: 980px; margin-block: 40px; }
+  .discussion-card { padding: clamp(22px, 4vw, 34px); border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .discussion-card h2 { font-size: clamp(24px,3vw,34px); margin: 8px 0; }
+  .discussion-card p { color: var(--muted); font-size: 15px; max-width: 780px; }
+  .discussion-card .privacy-note { font-size: 13px; }
+  .privacy-note a { text-decoration: underline; }
+  #giscus-thread:not(:empty) { margin-top: 20px; }
+</style>
