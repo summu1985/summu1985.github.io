@@ -63,6 +63,7 @@ const ready = Boolean(repoId && categoryId);
   .discussion-card h2 { font-size: clamp(24px,3vw,34px); margin: 8px 0; }
   .discussion-card p { color: var(--muted); font-size: 15px; max-width: 780px; }
   .discussion-card .privacy-note { font-size: 13px; }
+  .discussion-card [data-giscus-load][hidden] { display: none; }
   .privacy-note a { text-decoration: underline; }
   #giscus-thread:not(:empty) { margin-top: 20px; }
 </style>
