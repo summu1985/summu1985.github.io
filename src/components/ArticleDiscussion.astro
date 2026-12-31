@@ -4,8 +4,9 @@
  * supplied only after GitHub Discussions and the Giscus app have been approved.
  * Do not display a broken widget or silently contact an external comment provider.
  */
-const repoId = import.meta.env.PUBLIC_GISCUS_REPO_ID;
-const categoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID;
+// Public IDs verified using the official Giscus configurator.
+const repoId = "R_kgDOUT1hig";
+const categoryId = "DIC_kwDOUT1his4DO1BU";
 const ready = Boolean(repoId && categoryId);
 ---
 {ready && (
