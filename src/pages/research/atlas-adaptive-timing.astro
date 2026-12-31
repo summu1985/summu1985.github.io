@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleEngagement from '../../components/ArticleEngagement.astro';
+import ArticleDiscussion from '../../components/ArticleDiscussion.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+
+const title = 'When Does Holding a Payment Actually Help?';
+const description = 'ATLAS follow-up: measured security and availability trade-offs in synthetic payment incidents, from detection latency to high-volume workloads, with reproducible Keycloak and OPA labs.';
+const canonical = 'https://summu1985.github.io/research/atlas-adaptive-timing/';
+const cover = 'https://summu1985.github.io/atlas-adaptive-timing-cover.png';
+const repo = 'https://github.com/summu1985/atlas-security-research';
+const downloads = repo + '/raw/refs/heads/main/';
+const volume = [
+  { normal:'2/min', event:'4/min (2×)', n:'770', reactive:'₹9.95L', atlas:'₹4.50L', reduction:54.77 },
+  { normal:'50/min', event:'150/min (3×)', n:'20,070', reactive:'₹17.60L', atlas:'₹12.15L', reduction:30.97 },
+  { normal:'100/min', event:'500/min (5×)', n:'50,070', reactive:'₹32.25L', atlas:'₹26.80L', reduction:16.90 },
+];
+const policyRows = [
+  ['Traditional','₹60.80L','99.57%','0.00%','0'],
+  ['Reactive','₹32.25L','99.26%','12.37%','11'],
+  ['Blanket hold','₹19.35L','98.18%','60.05%','17'],
+  ['ATLAS','₹26.80L','99.22%','41.24%','13'],
+];
+---
+<BaseLayout title={title + ' | Sumit Mukherjee'} description={description}>
+  <Fragment slot="head">
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={cover} />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1254" />
+    <meta property="og:image:alt" content="ATLAS synthetic research: 56.2% lower designed incident exposure and 16.9% lower aggregate exposure at higher load" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={cover} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+  </Fragment>
+  <header class="site-header">
+    <a class="brand" href="/">SM</a>
+    <nav aria-label="Main navigation">
+      <a href="/#povs">POVs</a><a href="/#security">Security</a><a href="/#research">Research</a><a href="/#about">About</a>
+    </nav>
+    <div class="header-actions"><a class="header-cta newsletter-nav" href="#newsletter">Subscribe</a><a class="header-cta" href="/#connect">Connect</a></div>
+  </header>
+  <main id="top">
+    <section class="pov-hero shell research-hero">
+      <a class="back" href="/#research">← Research &amp; Analysis</a>
+      <div class="eyebrow">ATLAS · EXPERIMENTAL FOLLOW-UP · BANKING SECURITY</div>
+      <h1>When does holding a payment <span>actually help?</span></h1>
+      <p class="hero-copy">A practical experiment in execution-time authorization. When fresh risk evidence arrives in time, a temporary hold can change the outcome. When it does not, holding can simply disrupt legitimate business.</p>
+      <p class="pov-publish-date">Sumit Mukherjee · <time datetime="2026-12-31">31 December 2026</time></p>
+      <div class="tags pov-tags"><span>ATLAS</span><span>Adaptive Authorization</span><span>OPA / Rego</span><span>Financial Cyber Resilience</span></div>
+    </section>
+    <section class="shell findings" aria-labelledby="finding-title">
+      <div class="section-label">EXECUTIVE SUMMARY · SYNTHETIC EXPERIMENT</div>
+      <h2 id="finding-title">Time helps only when it gives new evidence a chance to change the decision.</h2>
+      <div class="score-grid">
+        <div><strong>56.2%</strong><span>lower unauthorized executed value within the designed rapid-payment incident cohort</span></div>
+        <div><strong>16.9%</strong><span>lower aggregate exposure at 100/min background and 5× event load</span></div>
+        <div><strong>+28.87 pp</strong><span>legitimate hold-rate increase versus Reactive in that largest test</span></div>
+      </div>
+      <p>These are conditional results from fictional transactions evaluated by actual OPA policies, not measured bank losses, UPI performance or proof that the framework would prevent a real incident.</p>
+      <a href="#downloads" class="button primary">Download the research tools ↓</a>
+    </section>
+
+    <section class="section shell article-shell" id="analysis">
+      <div class="article-copy">
+        <h2>1. The question has changed</h2>
+        <p>In my <a href="/research/atlas-week-1/">first ATLAS research note</a>, I argued that authorization should not end at API access or business approval. There should be another control before the financial effect becomes irreversible. Recent bank disclosures motivated that question; they did not establish the actual attack sequences, detection times or risk-model accuracy used here.</p>
+        <p>That earlier experiment suggested a potential security benefit, but also surfaced a problem: legitimate payments were being held even under normal circumstances. I wanted to understand <strong>when the additional time genuinely buys protection, and when it merely buys delay.</strong></p>
+
+        <h2>2. From idea to executable policy</h2>
+        <p>I built two small, isolated research tools. SecurePay Lab uses Keycloak for authentication, a mock payment application and ledger, and Open Policy Agent (OPA) to evaluate Rego policy immediately before execution. The separate Policy Studio generates deterministic synthetic workloads, lets us inspect the actual input to OPA and evaluates the four policies against the same transactions and evidence.</p>
+        <div class="flow" aria-label="Conceptual execution decision flow"><div><b>Identity</b><small>Keycloak authentication</small></div><span>→</span><div><b>Approved instruction</b><small>Mock payment service</small></div><span>→</span><div class="gate"><b>Execution gate</b><small>OPA · Execute / Hold / Deny</small></div><span>→</span><div><b>Ledger</b><small>Commit once if permitted</small></div></div>
+        <p>The four comparisons isolate the architectural choices:</p>
+        <ul>
+          <li><strong>Traditional:</strong> execute following mandatory identity and business approval checks.</li>
+          <li><strong>Reactive:</strong> use current risk flags, scoped alerts and feed availability, but no precautionary dwell.</li>
+          <li><strong>Blanket hold:</strong> add precautionary dwell and contain all scopes while an incident alert is active.</li>
+          <li><strong>ATLAS:</strong> retain the reactive checks, add a bounded high-value dwell and contain affected scopes only.</li>
+        </ul>
+        <p>ATLAS includes reactive authorization. The timing distinction in this specific comparison is the precautionary dwell; the scope distinction is between ATLAS and blanket containment. A real implementation must also enforce decisions in a durable, independently governed execution path.</p>
+
+        <h2>3. Timing, rather than delay for its own sake</h2>
+        <p>In a 30-seed mixed-incident replay with 4,620 synthetic instructions, an incident alert became visible after four virtual minutes. Keeping the workload and all other policy settings fixed, a three-minute dwell delivered no aggregate exposure improvement over Reactive (₹59.60 lakh in both cases). Increasing the dwell to six minutes reduced modeled exposure to ₹26 lakh, or <strong>56.4% less</strong>. Legitimate hold rate remained 41.81% for ATLAS against 10.07% for Reactive, and p95 legitimate completion delay increased from six to ten virtual minutes.</p>
+        <div class="callout"><strong>Interpretation:</strong> the modeled hold allows some newly arriving risk evidence to influence release before funds move. It does not detect the incident itself. If the necessary evidence never arrives, waiting can add cost without adding security.</div>
+        <p>In the original Studio's 30-seed normal workload, Reactive and ATLAS tied at ₹55,000 of synthetic unauthorized executed value while legitimate hold rates increased from 3.17% to 35.25%. That negative control matters as much as the favorable incident result.</p>
+
+        <h2>4. What happens when transactions are much more frequent?</h2>
+        <p>To distinguish a rapid incident from overall transaction volume, I kept the designed sequence and its evidence fixed while increasing the routine background workload. Each scenario runs over 60 virtual minutes with five independently seeded workloads (seeds 0–4). The experiment uses one affected scope, 10-minute incident activity, modeled detection after three minutes and another minute of alert propagation. The four policies always see the same input within a setting. Labels are available only to the evaluator, never to Rego.</p>
+        <div class="chart" role="group" aria-label="Relative reduction in aggregate unauthorized executed value by background volume">
+          <div class="section-label">AGGREGATE EXPOSURE REDUCTION VS REACTIVE</div>
+          {volume.map(v => <div class="chart-row"><span>{v.normal} · {v.event}</span><div class="track"><div class="bar" style={'width:' + v.reduction + '%'}></div></div><strong>{v.reduction.toFixed(2)}%</strong></div>)}
+          <p class="caption">The fixed designed incident cohort showed 56.19% lower exposure in each of these tests.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Background traffic comparison">
+          <table>
+            <thead><tr><th>Normal background</th><th>During event</th><th>Records</th><th>Reactive exposure</th><th>ATLAS exposure</th><th>Reduction</th></tr></thead>
+            <tbody>{volume.map(v => <tr><td>{v.normal}</td><td>{v.event}</td><td>{v.n}</td><td>{v.reactive}</td><td>{v.atlas}</td><td>{v.reduction.toFixed(2)}%</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>Exposure reduction is (Reactive unauthorized executed value − ATLAS unauthorized executed value) divided by Reactive unauthorized executed value, expressed as a percentage. “Exposure” is the gross fictional value that executed despite evaluator labels; it is not net financial loss. An undefined percentage is not a zero improvement.</p>
+        <p>Within the designed incident cohort, exposure was ₹9.70 lakh with Reactive and ₹4.25 lakh with ATLAS at every volume. Yet the reduction over <em>all</em> transactions fell from 54.77% to 16.90%. The simulated routine workload introduces additional background exposure; the fixed incident is a smaller share of total activity. It would be wrong to infer that a faster payment network makes ATLAS automatically more effective.</p>
+
+        <h2>5. The cost of protection</h2>
+        <p>For the 50,070-record experiment, the full comparison shows why the security metric alone is insufficient.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Four-policy scorecard">
+          <table><thead><tr><th>Policy</th><th>Unauthorized executed value</th><th>Legitimate completed</th><th>Legitimate held</th><th>p95 delay (virtual min)</th></tr></thead><tbody>{policyRows.map(r => <tr class:list={[r[0] === 'ATLAS' && 'highlight']}>{r.map(x => <td>{x}</td>)}</tr>)}</tbody></table>
+        </div>
+        <p>Blanket containment achieved the lowest exposure, but disruption spread to unaffected business. Scoped ATLAS preserved more legitimate completion than blanket hold, yet its hold rate exceeded 41%. Reactive had almost the same completion rate with far fewer holds. Neither the lowest exposure nor the highest completion alone defines the best policy. The acceptable trade-off depends on the payment channel, operational capacity and risk appetite.</p>
+
+        <h2>6. Corporate payments are not instant retail payments</h2>
+        <p>An additional bounded verification window can be defensible for selected corporate payments, provided the payment SLA, customer disclosures and operating process support it. For instant retail rails, users expect acknowledgement and transfer in seconds. <a href="https://www.npci.org.in/what-we-do/upi/faqs">NPCI describes UPI as an instant payment system</a>. A multi-minute routine hold is not a suitable default for that experience.</p>
+        <p>For retail, I would investigate quick contextual checks, transaction and velocity limits, timely step-up verification where supported, and targeted denial before irreversible execution. The decision and latency budgets must be designed for the particular rail and validated with providers. A simulated arrival rate of 100/min is only 1.67 payments/sec; even the 500/min event rate is a lab workload, not a large-bank throughput benchmark.</p>
+
+        <h2 id="downloads">7. Reproduce the experiment</h2>
+        <p>The tools are published as downloadable source archives in the research repository. They run independently in a Docker-ready private lab; there are no live banking integrations, real credentials or customer data.</p>
+        <div class="download-grid">
+          <div><div class="section-label">WORKING APPLICATION · v0.1</div><h3>SecurePay Lab</h3><p>Keycloak authentication, OPA policy and a fictional payment ledger. Demonstrates actual execution-time decisions.</p><a class="button primary" href={downloads + 'SecurePay_Lab_v0.1.zip'}>Download SecurePay source ↓</a></div>
+          <div><div class="section-label">RESEARCH WORKBENCH · v0.5</div><h3>Policy Studio &amp; Incident Designer</h3><p>Generate and inspect synthetic data, construct Rego, and compare four policies using a real OPA runtime.</p><a class="button primary" href={downloads + 'ATLAS_Policy_Studio_v0.5.zip'}>Download Studio source ↓</a></div>
+        </div>
+        <p><a href={repo + '/blob/main/ATLAS_LABS.md'}>Reproduction guide and exact controls</a> · <a href={repo + '/blob/main/SHA256SUMS'}>SHA-256 checksums</a>. Both labs are educational prototypes and should remain private; see the included run and safety instructions.</p>
+        <p>Important limitations: the initial risk flags, alert timeline and review accuracy are modeled assumptions. There is no validated behavior detector or capacity-limited review queue. OPA evaluates actual Rego; the replay reuses identical context decisions and is not a production performance test. The scaled 5-seed examples explore conditions, not statistical generalization. This follow-up does not revise the original tagged v0.2 offline study.</p>
+        <div class="next">
+          <div class="section-label">NEXT IN ATLAS · RESEARCH IN PROGRESS</div>
+          <h2>Can we make time itself adaptive?</h2>
+          <p>The next experiment will replace blanket amount-based eligibility with a risk-sensitive decision that chooses whether a transaction needs extra scrutiny and how long it can safely wait. The goal is to retain meaningful containment while reducing unnecessary legitimate holds, comparing a fixed-dwell policy against selective timing under different evidence and detection delays.</p>
+          <p>I will investigate distinct corporate and instant retail latency budgets and bounded review capacity. The question is not how to prove ATLAS wins everywhere, but how to find a measurable security–availability trade-off that architects can reproduce, criticize and improve.</p>
+          <a class="button secondary" href="#newsletter">Subscribe for the next article →</a>
+        </div>
+        <p class="caption">Independent exploratory research and author opinions; not a statement of institutional endorsement, regulatory compliance or real-world prevention. For the original problem framing and primary incident references, see <a href="/research/atlas-week-1/">Can Time Be a Security Control?</a></p>
+      </div>
+    </section>
+    <ArticleEngagement title={title} question="Which transactions would you hold, for how long, and what evidence would justify release?" newsletterHref="#newsletter" />
+    <ArticleDiscussion />
+    <NewsletterSignup />
+  </main>
+  <footer class="shell"><span>© {new Date().getFullYear()} Sumit Mukherjee</span><span>Research &amp; Analysis · ATLAS follow-up</span></footer>
+</BaseLayout>
+
+<style>
+  .back { display:inline-block; margin-bottom:24px;color:var(--accent);font-weight:700;font-size:14px; }
+  .research-hero .hero-copy { max-width:880px; }
+  .findings{max-width:980px;margin:42px auto 12px;padding:clamp(22px,4vw,38px);background:linear-gradient(135deg,rgba(139,224,192,.20),rgba(139,224,192,.05)),var(--panel);border:1px solid rgba(0,122,94,.28);border-radius:16px}
+  .findings h2{font-size:clamp(26px,3.3vw,40px);line-height:1.17;margin:14px 0 24px}
+  .score-grid,.download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+  .score-grid>div,.download-grid>div{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+  .score-grid strong{display:block;font-size:clamp(27px,3.5vw,40px);color:var(--accent);line-height:1.1;margin-bottom:10px}
+  .score-grid span,.findings p{font-size:15px;color:var(--muted);line-height:1.6}
+  .article-copy{max-width:900px;margin:auto;font-size:18px;line-height:1.72;color:var(--muted);overflow-wrap:anywhere}
+  .article-copy h2{font-size:clamp(27px,3.4vw,39px);line-height:1.17;color:var(--text);margin:55px 0 20px}
+  .article-copy h2:first-child{margin-top:0}.article-copy p{margin:0 0 22px}.article-copy li{margin:10px 0}.article-copy strong,.article-copy b{color:var(--text)}
+  .article-copy a:not(.button){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+  .flow{display:flex;gap:9px;align-items:stretch;margin:30px 0}.flow>div{flex:1;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}.flow>span{align-self:center;color:var(--accent);font-weight:800}.flow .gate{border-color:var(--accent);background:rgba(139,224,192,.21)}.flow b,.flow small{display:block}.flow b{font-size:16px}.flow small{font-size:13px;line-height:1.4}
+  .callout,.chart,.next{margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.callout,.next{border-left:4px solid var(--accent)}.next h2{margin-top:12px}.chart-row{display:grid;grid-template-columns:170px minmax(70px,1fr) 85px;gap:12px;align-items:center;margin:15px 0;font-size:14px}.chart-row strong{text-align:right}.track{height:24px;border-radius:5px;background:var(--panel-2);overflow:hidden}.bar{height:100%;background:var(--accent);border-radius:5px}
+  .caption{font-size:14px !important;line-height:1.5;color:var(--muted)}.chart .caption{margin-bottom:0}
+  .table-scroll{overflow-x:auto;max-width:100%;margin:24px 0;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4;white-space:nowrap}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--accent);color:#0b0f14}td{background:var(--panel);color:var(--text)}tr.highlight td{background:#e8f4ee;color:#194b3e;font-weight:700}tr:last-child td{border-bottom:0}
+  .download-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.download-grid h3{font-size:23px;color:var(--text);line-height:1.2;margin:12px 0}.download-grid p{font-size:15px;line-height:1.55}.download-grid .button{white-space:normal}.article-copy .button{text-decoration:none}
+  @media(max-width:720px){.score-grid,.download-grid{grid-template-columns:1fr}.flow{flex-direction:column}.flow>span{transform:rotate(90deg)}.article-copy{font-size:16px}.chart{padding:16px}.chart-row{grid-template-columns:100px minmax(35px,1fr) 65px;gap:7px;font-size:12px}th,td{padding:10px;font-size:13px}}
+</style>
