@@ -1,0 +1,102 @@
+---
+interface Props {
+  title: string;
+  discussionUrl?: string;
+  question?: string;
+  newsletterHref?: string;
+}
+const {
+  title,
+  discussionUrl,
+  question = 'Have a question, a different perspective, or a practical implementation example? I’d love to hear from you.',
+  newsletterHref = '/#newsletter'
+} = Astro.props;
+const articleUrl = new URL(Astro.url.pathname, 'https://summu1985.github.io').toString();
+const linkedInShare = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(articleUrl);
+const email = 'mailto:sumit.mckv@gmail.com?' + new URLSearchParams({ subject: 'Discussion: ' + title }).toString().replace(/\+/g, '%20');
+---
+<section class="shell engagement-section" id="engage" aria-labelledby="engagement-title">
+  <div class="engagement-card">
+    <div class="author-profile">
+      <img src="/sumit-mukherjee-avatar.jpg" width="72" height="72" alt="Sumit Mukherjee’s profile photo" loading="lazy" decoding="async" />
+      <div>
+        <span class="section-label">ABOUT THE AUTHOR</span>
+        <h2 id="engagement-title">Sumit Mukherjee</h2>
+        <p>Solutions architect · Independent research on cloud-native application security and enterprise architecture.</p>
+      </div>
+    </div>
+    <div class="engagement-conversation">
+      <strong>Let’s continue the conversation.</strong>
+      <p>{question}</p>
+      <div class="engagement-actions">
+        {discussionUrl && <a class="button primary" href={discussionUrl} target="_blank" rel="noopener noreferrer">Discuss on LinkedIn ↗</a>}
+        <a class:list={['button', discussionUrl ? 'secondary' : 'primary']} href="https://www.linkedin.com/in/sumit-mukherjee" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+        <a class="button secondary" href="https://www.youtube.com/@LetsAchitect" target="_blank" rel="noopener noreferrer">Watch my videos ↗</a>
+        <a class="button secondary" href={email}>Send feedback</a>
+      </div>
+    </div>
+    <div class="engagement-bottom">
+      <div class="share-actions" aria-label="Share this article">
+        <a class="engagement-link" href={linkedInShare} target="_blank" rel="noopener noreferrer">Share on LinkedIn ↗</a>
+        <button class="engagement-link share-button" type="button" data-share-url={articleUrl} hidden>Copy article link</button>
+        <span class="share-feedback" role="status" aria-live="polite"></span>
+      </div>
+      <a class="engagement-link subscribe-link" href={newsletterHref}>Subscribe to research →</a>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.share-button').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const feedback = button.parentElement?.querySelector<HTMLElement>('.share-feedback');
+      const url = button.dataset.shareUrl;
+      if (!url || !feedback) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          feedback.textContent = 'Article link copied.';
+        } else {
+          throw new Error('Clipboard unavailable');
+        }
+      } catch {
+        const input = document.createElement('input');
+        input.type = 'url';
+        input.readOnly = true;
+        input.value = url;
+        input.setAttribute('aria-label', 'Article URL');
+        input.className = 'share-url-fallback';
+        feedback.replaceChildren(input);
+        input.focus();
+        input.select();
+      }
+    });
+  });
+</script>
+<style>
+  .engagement-section { max-width: 980px; margin-block: 36px 58px; }
+  .engagement-card { padding: clamp(22px, 4vw, 34px); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+  .author-profile { display: flex; align-items: flex-start; gap: 18px; }
+  .author-profile img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex: none; }
+  .author-profile h2 { font-size: clamp(22px, 3vw, 28px); color: var(--text); line-height: 1.22; margin: 4px 0; letter-spacing: -.02em; }
+  .author-profile p, .engagement-conversation p { color: var(--muted); margin: 0; font-size: 15px; line-height: 1.6; text-align: left; }
+  .engagement-conversation { margin-top: 24px; padding-top: 23px; border-top: 1px solid var(--line); }
+  .engagement-conversation strong { font-size: 17px; color: var(--text); }
+  .engagement-conversation p { margin: 6px 0 15px; }
+  .engagement-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .engagement-actions .button { min-height: 42px; font-size: 14px; padding: 9px 14px; }
+  .engagement-bottom { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px 22px; margin-top: 22px; }
+  .share-actions { display: flex; gap: 8px 17px; flex-wrap: wrap; align-items: center; }
+  .engagement-link { color: var(--accent); font: 650 14px var(--font-text); text-decoration: underline; text-underline-offset: 3px; }
+  button.engagement-link { cursor: pointer; border: 0; background: transparent; padding: 0; min-height: 36px; }
+  .share-feedback { color: var(--muted); font-size: 13px; }
+  .share-feedback :global(.share-url-fallback) { max-width: 100%; width: 290px; font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); padding: 6px; }
+  .engagement-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  @media (max-width: 600px) {
+    .author-profile { gap: 12px; }
+    .author-profile img { width: 56px; height: 56px; }
+    .engagement-actions { display: grid; grid-template-columns: 1fr; }
+    .engagement-actions .button { justify-content: center; width: 100%; }
+    .engagement-bottom { align-items: flex-start; flex-direction: column; }
+  }
+</style>

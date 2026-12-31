@@ -1,4 +1,5 @@
 ---
+import ArticleEngagement from "../../../components/ArticleEngagement.astro";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const models = [
@@ -31,7 +32,7 @@ const gates=[
 ];
 ---
 <BaseLayout>
-<header class="site-header"><a class="brand" href="/">SM</a><nav aria-label="Main navigation"><a href="/#work">Work</a><a href="/#povs">POVs</a><a href="/#security">Security</a><a href="/#projects">Projects</a><a href="/#speaking">Speaking</a><a href="/#about">About</a></nav><a class="header-cta" href="mailto:sumit.mckv@gmail.com">Connect</a></header>
+<header class="site-header"><a class="brand" href="/">SM</a><nav aria-label="Main navigation"><a href="/#work">Work</a><a href="/#povs">POVs</a><a href="/#security">Security</a><a href="/#projects">Projects</a><a href="/#speaking">Speaking</a><a href="/#about">About</a></nav><a class="header-cta" href="/#connect">Connect</a></header>
 <main id="top">
 <section class="pov-hero shell">
 <div class="eyebrow">OPEN ENTERPRISE MODERNIZATION BLUEPRINT · DATACENTER</div>
@@ -91,7 +92,9 @@ const gates=[
 <article class="resource-card"><span>EXECUTIVE BRIEF · PDF</span><h3>Two-page CXO brief</h3><p>A visual summary of platform choice, economics, roadmap and executive decision gates.</p><a href="/povs/datacenter-modernization/Open_Datacenter_Modernization_Executive_Brief.pdf" target="_blank">Open PDF ↗</a></article>
 <article class="resource-card"><span>DECISION TOOLKIT · XLSX</span><h3>Architecture workshop toolkit</h3><p>Platform, placement, migration complexity, build/buy/consume, TCO and readiness worksheets.</p><a href="/povs/datacenter-modernization/Datacenter_Modernization_Decision_Toolkit.xlsx">Download toolkit ↓</a></article>
 </div><p class="disclaimer">This is an independent architecture Point of View. Product names, where referenced in supporting material, illustrate possible implementations and do not imply endorsement or representation by any employer or vendor.</p></section>
-</main>
+
+    <ArticleEngagement title="Open Datacenter Modernization" question="What is your most difficult decision when modernizing a datacenter: operating model, migration, skills, or economics?" newsletterHref="/#newsletter" />
+  </main>
 <footer class="shell"><span>© {new Date().getFullYear()} Sumit Mukherjee</span><span>Open Enterprise Modernization Blueprint · Published 16 September 2026</span></footer>
 
 <style>
