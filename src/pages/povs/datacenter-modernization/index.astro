@@ -1,4 +1,5 @@
 ---
+import ArticleNavigation from '../../../components/ArticleNavigation.astro';
 import ArticleEngagement from "../../../components/ArticleEngagement.astro";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
@@ -42,6 +43,7 @@ const gates=[
 <div class="hero-actions"><a class="button primary" href="#pov">Explore the blueprint</a><a class="button secondary" href="/povs/datacenter-modernization/Open_Datacenter_Modernization_Executive_Brief.pdf" target="_blank">Executive brief ↗</a></div>
 <div class="tags pov-tags"><span>Virtualization</span><span>Kubernetes</span><span>Hybrid Cloud</span><span>Migration</span><span>TCO</span><span>Operating Model</span></div>
 </section>
+    <ArticleNavigation>
 
 <section class="section shell pov-thesis" id="pov"><div class="section-label">THE ARCHITECTURE POSITION</div><blockquote>Don't begin datacenter modernization by choosing a replacement product. Begin by deciding what kind of datacenter your organization needs for the next 5–10 years.</blockquote></section>
 
@@ -93,6 +95,8 @@ const gates=[
 <article class="resource-card"><span>DECISION TOOLKIT · XLSX</span><h3>Architecture workshop toolkit</h3><p>Platform, placement, migration complexity, build/buy/consume, TCO and readiness worksheets.</p><a href="/povs/datacenter-modernization/Datacenter_Modernization_Decision_Toolkit.xlsx">Download toolkit ↓</a></article>
 </div><p class="disclaimer">This is an independent architecture Point of View. Product names, where referenced in supporting material, illustrate possible implementations and do not imply endorsement or representation by any employer or vendor.</p></section>
 
+    
+    </ArticleNavigation>
     <ArticleEngagement title="Open Datacenter Modernization" question="What is your most difficult decision when modernizing a datacenter: operating model, migration, skills, or economics?" newsletterHref="/#newsletter" />
   </main>
 <footer class="shell"><span>© {new Date().getFullYear()} Sumit Mukherjee</span><span>Open Enterprise Modernization Blueprint · Published 16 September 2026</span></footer>
