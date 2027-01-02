@@ -1,4 +1,5 @@
 ---
+import ArticleNavigation from '../../../components/ArticleNavigation.astro';
 import ArticleEngagement from "../../../components/ArticleEngagement.astro";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
@@ -52,6 +53,7 @@ const security = [
       </div>
       <div class="tags pov-tags"><span>Identity Security</span><span>Zero Trust</span><span>JIT Access</span><span>Keycloak</span><span>RBAC</span><span>ABAC</span></div>
     </section>
+    <ArticleNavigation>
 
     <section class="section shell pov-thesis" id="pov">
       <div class="section-label">THE ARCHITECTURE POSITION</div>
@@ -179,6 +181,8 @@ Reason: Front-desk coverage
       <p class="disclaimer">This is an independent architecture Point of View. Product names illustrate possible implementations and do not imply endorsement or representation by any employer or vendor.</p>
     </section>
   
+    
+    </ArticleNavigation>
     <ArticleEngagement title="The 8-Hour Identity" question="How do you manage temporary access without maintaining unnecessary standing entitlements?" newsletterHref="/#newsletter" />
   </main>
 
