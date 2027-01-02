@@ -1,4 +1,5 @@
 ---
+import ArticleNavigation from '../../components/ArticleNavigation.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleEngagement from '../../components/ArticleEngagement.astro';
 
@@ -135,12 +136,7 @@ const body = article.body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, label) => {
       <p class="pov-publish-date"><span>Published</span> · <time datetime="2027-01-02">2 January 2027</time> · Sumit Mukherjee</p>
       <div class="tags pov-tags">{article.tags.map(tag => <span>{tag}</span>)}</div>
     </section>
-    <div class="shell blueprint-grid">
-      <aside class="blueprint-toc" aria-label="Article contents">
-        <div class="section-label">IN THIS BLUEPRINT</div>
-        <ol>{headings.map(h => <li><a href={'#' + h.id}>{h.title}</a></li>)}</ol>
-        <a href="/#povs" class="back-link">Explore all blueprints →</a>
-      </aside>
+    <ArticleNavigation headings={headings}>
       <article class="blueprint-copy">
         <div class="independent-note"><strong>Architecture decision handbook.</strong> The diagrams show conceptual designs and the scenarios are illustrative. Validate requirements, product support, estimates and acceptance criteria for your own environment.</div>
         <div set:html={body} />
@@ -150,7 +146,7 @@ const body = article.body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, label) => {
           <div><a href="/povs/datacenter-modernization/">Open Datacenter Modernization ↗</a>{Object.entries(articles).filter(([key]) => key !== slug).map(([key, value]) => <a href={'/povs/' + key + '/'}>{value.title} ↗</a>)}</div>
         </section>
       </article>
-    </div>
+    </ArticleNavigation>
     <ArticleEngagement title={article.title} question={article.question} newsletterHref="/#newsletter" />
   </main>
   <footer class="shell"><span>© {new Date().getFullYear()} Sumit Mukherjee</span><span>Open Enterprise Modernization Blueprint · January 2027</span></footer>
@@ -159,12 +155,6 @@ const body = article.body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, label) => {
 .blueprint-hero{padding-bottom:32px}
 .blueprint-hero h1{font-size:clamp(39px,6vw,76px);max-width:1050px;overflow-wrap:anywhere}
 .back-link{display:inline-block;font-size:14px;color:var(--accent);font-weight:650;margin-bottom:22px;text-decoration:underline;text-underline-offset:3px}
-.blueprint-grid{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:start;padding-bottom:25px}
-.blueprint-toc{position:sticky;top:24px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;max-height:calc(100vh - 48px);overflow:auto;min-width:0}
-.blueprint-toc ol{padding-left:18px;margin:12px 0}
-.blueprint-toc li{margin:8px 0;font-size:13px;line-height:1.4}
-.blueprint-toc a{color:var(--muted);text-decoration:none}
-.blueprint-toc li a:hover{text-decoration:underline;color:var(--accent)}
 .blueprint-copy{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,43px);color:var(--text);line-height:1.72;font-size:16px}
 .blueprint-copy :global(h2){font-size:clamp(24px,3.1vw,34px);line-height:1.22;letter-spacing:-.025em;margin:42px 0 15px;scroll-margin-top:20px;max-width:none}
 .blueprint-copy :global(h3){font-size:21px;margin:26px 0 12px;line-height:1.35}
@@ -184,6 +174,7 @@ const body = article.body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, label) => {
 .blueprint-copy :global(.flow){display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:nowrap;margin:8px 0;min-width:0}
 .blueprint-copy :global(.flow>span){flex:1 1 0;min-width:0;max-width:none;background:white;border:1px solid #a9cbbd;border-radius:8px;padding:12px 9px;text-align:center;color:#173c2d;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
 .blueprint-copy :global(.flow>span[aria-hidden="true"]),.blueprint-copy :global(.flow>span.flow-arrow){flex:0 0 auto;min-width:0;max-width:none;background:transparent;color:var(--accent);border:0;font-size:20px;font-weight:700;padding:0}
+.blueprint-copy :global(figure.flow){flex-wrap:wrap}
 .blueprint-copy :global(.flow-vertical){flex-direction:column;align-items:stretch;max-width:620px;margin:0 auto}
 .blueprint-copy :global(.flow-vertical>span){flex:0 0 auto;width:100%;max-width:100%}
 .blueprint-copy :global(.flow-vertical>span[aria-hidden="true"]),.blueprint-copy :global(.flow-vertical>span.flow-arrow){text-align:center;transform:none}
@@ -196,7 +187,6 @@ const body = article.body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, label) => {
 .further-blueprints{padding-top:12px;border-top:1px solid var(--line)}
 .further-blueprints>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .further-blueprints a{padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);font-size:14px}
-@media(max-width:900px){.blueprint-grid{grid-template-columns:minmax(0,1fr)}.blueprint-toc{position:static;max-height:none}.blueprint-toc ol{columns:2;column-gap:25px}.blueprint-toc li{break-inside:avoid}}
 @media(max-width:680px){.blueprint-copy :global(.flow-branches){flex-direction:column}.blueprint-copy :global(.flow:not(.flow-vertical)){flex-wrap:wrap}.blueprint-copy :global(.flow:not(.flow-vertical)>span){flex:1 1 110px}.blueprint-copy :global(.flow:not(.flow-vertical)>span[aria-hidden="true"]),.blueprint-copy :global(.flow:not(.flow-vertical)>span.flow-arrow){flex:0 0 auto}}
-@media(max-width:540px){.blueprint-toc ol{columns:1}.blueprint-copy :global(.flow){flex-direction:column}.blueprint-copy :global(.flow>span){min-width:0;max-width:none;width:100%;flex:0 0 auto}.blueprint-copy :global(.flow>span[aria-hidden="true"]),.blueprint-copy :global(.flow>span.flow-arrow){transform:rotate(90deg);width:auto}.blueprint-copy :global(.flow:not(.flow-vertical)>span){flex:0 0 auto}.blueprint-copy :global(.flow-vertical>span[aria-hidden="true"]),.blueprint-copy :global(.flow-vertical>span.flow-arrow){transform:none;width:auto}.further-blueprints>div:last-child{grid-template-columns:1fr}.blueprint-copy :global(table){min-width:420px}}
+@media(max-width:540px){.blueprint-copy :global(.flow){flex-direction:column}.blueprint-copy :global(.flow>span){min-width:0;max-width:none;width:100%;flex:0 0 auto}.blueprint-copy :global(.flow>span[aria-hidden="true"]),.blueprint-copy :global(.flow>span.flow-arrow){transform:rotate(90deg);width:auto}.blueprint-copy :global(.flow:not(.flow-vertical)>span){flex:0 0 auto}.blueprint-copy :global(.flow-vertical>span[aria-hidden="true"]),.blueprint-copy :global(.flow-vertical>span.flow-arrow){transform:none;width:auto}.further-blueprints>div:last-child{grid-template-columns:1fr}.blueprint-copy :global(table){min-width:420px}}
 </style>
