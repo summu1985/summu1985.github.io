@@ -1,0 +1,219 @@
+---
+/** Central, chronological archive. Add newly published articles here with their real publication date. */
+const entries = [
+  ['2027-01-02', '/povs/agent-tool-authorization/', 'Can AI Guardrails Stop an Authorized Agent from Doing the Wrong Thing?'],
+  ['2027-01-02', '/povs/open-data-platform/', 'Open Data Platform Modernization'],
+  ['2027-01-02', '/povs/enterprise-ai-factory/', 'Enterprise AI & GenAI Factory'],
+  ['2027-01-02', '/povs/connected-enterprise/', 'Connected Enterprise: Edge, OT & IT/OT Modernization'],
+  ['2027-01-02', '/povs/application-modernization/', 'Application Modernization Factory'],
+  ['2027-01-02', '/povs/integration-modernization/', 'Enterprise Integration Modernization'],
+  ['2027-01-02', '/povs/secure-software-factory/', 'Secure Software Factory'],
+  ['2027-01-02', '/povs/hybrid-sovereign-cloud/', 'Hybrid & Sovereign Cloud Platform'],
+  ['2026-12-31', '/research/atlas-adaptive-timing/', 'When Does Holding a Payment Actually Help?'],
+  ['2026-12-28', '/research/atlas-week-1/', 'Can Time Be a Security Control?'],
+  ['2026-09-18', '/research/cybersecurity-decision-latency/', 'Cybersecurity Is Becoming a Decision-Latency Problem'],
+  ['2026-09-16', '/povs/datacenter-modernization/', 'Open Datacenter Modernization'],
+  ['2026-09-14', '/povs/consent-management/', 'From Consent Capture to Enforceable Compliance'],
+  ['2026-09-14', '/povs/8-hour-identity/', 'The 8-Hour Identity · Architecture POV'],
+  ['2026-09-14', '/povs/8-hour-identity/article/', 'The 8-Hour Identity · Full Article'],
+].map(([date, href, title]) => ({ date, href, title })).sort((a, b) => b.date.localeCompare(a.date));
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+const monthFormat = new Intl.DateTimeFormat('en', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+const dayFormat = new Intl.DateTimeFormat('en', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+const groups = [...new Set(entries.map(e => e.date.slice(0, 7)))].map(month => ({
+  month, label: monthFormat.format(new Date(month + '-01T00:00:00Z')), items: entries.filter(e => e.date.startsWith(month))
+}));
+const { headings = [] } = Astro.props;
+---
+<div class="article-navigation-shell" data-reading-layout>
+  <aside class="reading-rail reading-rail-left" aria-label="Article sections">
+    <details class="reading-panel" data-reading-toc open>
+      <summary><span>On this page</span><span class="reading-chevron" aria-hidden="true"></span></summary>
+      <nav class="reading-toc" aria-label="On this page">
+        <ol data-reading-links>
+          {headings.map((h: {id: string, title: string}) => <li><a href={'#'+h.id}>{h.title}</a></li>)}
+        </ol>
+        <noscript><p>Scroll through the article to explore its sections.</p></noscript>
+      </nav>
+    </details>
+  </aside>
+  <div class="reading-content" data-reading-content>
+    <slot />
+  </div>
+  <aside class="reading-rail reading-rail-right" aria-label="Article archive">
+    <details class="reading-panel" data-reading-archive open>
+      <summary><span>Article archive</span><span class="reading-chevron" aria-hidden="true"></span></summary>
+      <nav class="reading-archive" aria-label="Articles by publication month">
+        <p class="reading-archive-note">Latest first · {entries.length} articles</p>
+        {groups.map((group, index) => (
+          <details class="reading-month" open={index === 0 || group.items.some(e => e.href === current)}>
+            <summary><span>{group.label}</span><small>{group.items.length}</small><span class="reading-chevron" aria-hidden="true"></span></summary>
+            <ul>{group.items.map(e => (
+              <li><a href={e.href} aria-current={e.href === current ? 'page' : undefined}>
+                <time datetime={e.date}>{dayFormat.format(new Date(e.date + 'T00:00:00Z'))}</time>
+                <span>{e.title}</span>
+              </a></li>
+            ))}</ul>
+          </details>
+        ))}
+        <a class="reading-all" href="/#povs">Explore all POVs ↗</a>
+        <a class="reading-all" href="/#research">Explore all research ↗</a>
+      </nav>
+    </details>
+  </aside>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reading-layout]').forEach(layout => {
+    const content = layout.querySelector<HTMLElement>('[data-reading-content]')!;
+    const list = layout.querySelector<HTMLOListElement>('[data-reading-links]')!;
+    const toc = layout.querySelector<HTMLDetailsElement>('[data-reading-toc]')!;
+    const archive = layout.querySelector<HTMLDetailsElement>('[data-reading-archive]')!;
+    // Existing links and heading IDs are preserved. Assign stable, unique slugs only to unanchored sections.
+    const used = new Set(Array.from(document.querySelectorAll<HTMLElement>('[id]')).map(el => el.id));
+    const targets = Array.from(content.querySelectorAll<HTMLElement>('h2, .pov-thesis'))
+      .filter(el => !el.closest('[aria-hidden="true"]') && !(el.matches('.pov-thesis') && el.querySelector('h2')));
+    const fragment = document.createDocumentFragment();
+    const links = targets.map(target => {
+      const label = target.matches('.pov-thesis') ? 'Architecture position' : target.textContent?.trim() || 'Section';
+      if (!target.id) {
+        const base = label.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+        let id = base, n = 2;
+        while (used.has(id)) id = base + '-' + n++;
+        target.id = id; used.add(id);
+      }
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + encodeURIComponent(target.id);
+      link.textContent = label;
+      li.append(link); fragment.append(li);
+      return link;
+    });
+    list.replaceChildren(fragment);
+    if (!links.length) toc.hidden = true;
+    const desktop = window.matchMedia('(min-width: 1000px)');
+    const wide = window.matchMedia('(min-width: 1280px)');
+    const updatePanels = () => { toc.open = desktop.matches; archive.open = wide.matches; };
+    updatePanels();
+    desktop.addEventListener('change', updatePanels); wide.addEventListener('change', updatePanels);
+
+    let active = -1, queued = false;
+    function update() {
+      queued = false;
+      if (!targets.length) return;
+      const threshold = Math.min(150, window.innerHeight * .25);
+      let next = 0;
+      for (let i = 0; i < targets.length; i++) {
+        if (targets[i].getBoundingClientRect().top <= threshold) next = i;
+        else break;
+      }
+      if (next === active) return;
+      active = next;
+      links.forEach((link, i) => {
+        if (i === next) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      if (desktop.matches && toc.open) {
+        const a = links[next].getBoundingClientRect(), b = toc.getBoundingClientRect();
+        const summary = toc.querySelector('summary')!.getBoundingClientRect();
+        if (a.top < summary.bottom + 4) toc.scrollTop -= summary.bottom + 4 - a.top;
+        else if (a.bottom > b.bottom - 8) toc.scrollTop += a.bottom - b.bottom + 8;
+      }
+    }
+    function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    window.addEventListener('load', schedule);
+    new ResizeObserver(schedule).observe(content);
+    list.addEventListener('click', event => {
+      if ((event.target as Element).closest('a') && !desktop.matches) toc.open = false;
+      schedule();
+    });
+    if (location.hash) {
+      const target = targets.find(el => "#" + encodeURIComponent(el.id) === location.hash);
+      if (target) requestAnimationFrame(() => target.scrollIntoView({block:"start",behavior:"instant"}));
+    }
+    schedule();
+  });
+</script>
+<style is:global>
+.article-navigation-shell {
+  width:min(calc(100% - 40px), 1600px);
+  margin: 0 auto 30px;
+  display:grid; grid-template-columns: minmax(0,1fr);
+  grid-template-areas: "toc" "archive" "content"; gap:14px; align-items:start;
+}
+.reading-rail-left {grid-area:toc}
+.reading-rail-right {grid-area:archive}
+.reading-rail,.reading-content {min-width:0}
+.reading-content {grid-area:content; container:reading / inline-size; overflow-wrap:anywhere;}
+.reading-content > .shell {width:100%;margin-inline:auto}
+.reading-content > .section {padding-top:56px;padding-bottom:56px}
+.reading-content > .section .section-heading {grid-template-columns:1fr;align-items:start;gap:16px;max-width:900px;margin-bottom:34px}
+.reading-content > .section .section-heading > p {max-width:760px;margin:0;line-height:1.5}
+.reading-content h2[id],.reading-content .pov-thesis[id] {scroll-margin-top:24px}
+.reading-panel {
+  background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  color:var(--text); min-width:0; overflow:auto; scrollbar-width:thin;
+}
+.reading-panel > summary {
+  position:sticky;top:0;z-index:1;background:var(--panel);
+  padding:15px 14px;display:flex;align-items:center;justify-content:space-between;
+  color:var(--text);font-weight:750;font-size:14px;cursor:pointer; border-radius:12px;
+}
+.reading-panel[open] > summary {border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.reading-panel summary::-webkit-details-marker, .reading-month summary::-webkit-details-marker {display:none}
+.reading-chevron {width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:3px;flex:none}
+details[open] > summary > .reading-chevron {transform:rotate(225deg)}
+.reading-panel nav {display:block !important}
+.reading-toc ol,.reading-archive ul {margin:0; padding:8px;list-style:none}
+.reading-toc li,.reading-archive li {margin:0; padding:0}
+.reading-toc a,.reading-archive li a {
+ display:block;padding:8px 9px;border-radius:7px;font-size:13px;line-height:1.4;
+ color:var(--muted);border-left:3px solid transparent;font-weight:500;overflow-wrap:anywhere;
+}
+.reading-toc a[aria-current="location"],.reading-archive a[aria-current="page"] {
+  background:#e6f3ed;color:#005b46;border-left-color:var(--accent);font-weight:750;
+}
+.reading-toc a:hover,.reading-archive li a:hover {background:#f5f5f5;color:var(--accent)}
+.reading-toc a:focus-visible,.reading-archive a:focus-visible,.reading-panel summary:focus-visible {
+ outline:2px solid var(--accent);outline-offset:-2px;
+}
+.reading-toc noscript p,.reading-archive-note {font-size:12px;color:var(--muted);margin:12px 14px 6px;}
+.reading-month {border-top:1px solid var(--line);margin:8px 10px 0}
+.reading-month summary {display:flex;align-items:center;gap:8px;font-size:13px;font-weight:750;padding:11px 3px;cursor:pointer;}
+.reading-month summary small {margin-left:auto;color:var(--muted);font-weight:500;font-size:11px;}
+.reading-month ul {padding:0 0 5px}
+.reading-archive li a time {display:block;font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:500;}
+.reading-archive li a span {display:block}
+.reading-all {display:block;font-size:12px;color:var(--accent);text-decoration:underline;margin:12px 14px}
+@media(min-width:1000px){
+  .article-navigation-shell {grid-template-columns: minmax(185px,220px) minmax(0,1fr);grid-template-areas:"toc archive" "toc content";gap:20px 26px;}
+  .reading-rail-left {position:sticky;top:18px;align-self:start}
+  .reading-rail-left .reading-panel {max-height:calc(100dvh - 36px)}
+}
+@media(min-width:1280px){
+  .article-navigation-shell {grid-template-columns:minmax(185px,220px) minmax(0,1fr) minmax(200px,236px);grid-template-areas:"toc content archive";gap:24px}
+  .reading-rail-right {position:sticky;top:18px;}
+  .reading-rail-right .reading-panel {max-height:calc(100dvh - 36px)}
+}
+@container reading (max-width:850px){
+  .reading-content .cards.three,.reading-content .cards.four {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reading-content .resources .resource-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reading-content .decision-flow {grid-template-columns:1fr}
+  .reading-content .decision-flow b {transform:rotate(90deg);justify-self:center}
+  .reading-content .dc-economics {grid-template-columns:1fr}
+  .reading-content .dc-plus {justify-self:center;transform:rotate(90deg)}
+  .reading-content .runtime-grid {grid-template-columns:1fr}
+}
+@container reading (max-width:550px){
+  .reading-content .cards.three,.reading-content .cards.four,.reading-content .resources .resource-grid {grid-template-columns:1fr}
+}
+@media(max-width:999px){
+  .reading-panel[open] {max-height:min(65vh,520px)}
+  .reading-rail-left {position:sticky;top:8px;z-index:10;align-self:start}
+  .reading-content h2[id],.reading-content .pov-thesis[id] {scroll-margin-top:78px}
+  .reading-content > .section {padding-top:36px;padding-bottom:36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto !important}}
+</style>
