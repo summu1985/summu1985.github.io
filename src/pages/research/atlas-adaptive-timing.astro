@@ -1,4 +1,5 @@
 ---
+import ArticleNavigation from '../../components/ArticleNavigation.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleEngagement from '../../components/ArticleEngagement.astro';
 import ArticleDiscussion from '../../components/ArticleDiscussion.astro';
@@ -54,6 +55,7 @@ const policyRows = [
       <p class="pov-publish-date">Sumit Mukherjee · <time datetime="2026-12-31">31 December 2026</time></p>
       <div class="tags pov-tags"><span>ATLAS</span><span>Adaptive Authorization</span><span>OPA / Rego</span><span>Financial Cyber Resilience</span></div>
     </section>
+    <ArticleNavigation>
     <section class="shell findings" aria-labelledby="finding-title">
       <div class="section-label">EXECUTIVE SUMMARY · SYNTHETIC EXPERIMENT</div>
       <h2 id="finding-title">Time helps only when it gives new evidence a chance to change the decision.</h2>
@@ -134,6 +136,8 @@ const policyRows = [
         <p class="caption">Independent exploratory research and author opinions; not a statement of institutional endorsement, regulatory compliance or real-world prevention. For the original problem framing and primary incident references, see <a href="/research/atlas-week-1/">Can Time Be a Security Control?</a></p>
       </div>
     </section>
+    
+    </ArticleNavigation>
     <ArticleEngagement title={title} question="Which transactions would you hold, for how long, and what evidence would justify release?" newsletterHref="#newsletter" />
     <ArticleDiscussion />
     <NewsletterSignup />

@@ -1,4 +1,5 @@
 ---
+import ArticleNavigation from '../../../../components/ArticleNavigation.astro';
 import ArticleEngagement from "../../../../components/ArticleEngagement.astro";
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 ---
@@ -19,6 +20,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
       <p class="article-deck">How to give temporary workers secure, auditable application access without turning every short-term assignment into a permanent identity-lifecycle problem.</p>
       <div class="article-meta">Sumit Mukherjee · 14 September 2026 · Architecture article</div>
     </section>
+    <ArticleNavigation>
     <article class="article-body shell">
 <p class="article-deck-inline"><strong>How to give temporary workers secure, auditable application access without turning every short-term assignment into a permanent identity-lifecycle problem</strong></p>
 <p>Most enterprise identity architectures begin with a reasonable assumption: a user exists before they need access.</p>
@@ -149,6 +151,8 @@ valid_until    = 2026-09-14T17:00:00+05:30</code></pre>
       </div>
     </article>
   
+    
+    </ArticleNavigation>
     <ArticleEngagement title="The 8-Hour Identity: Architecture Article" question="How do you align identity and authorization with the duration of a real business task?" newsletterHref="/#newsletter" />
   </main>
   <footer class="shell"><span>© {new Date().getFullYear()} Sumit Mukherjee</span><span>Independent architecture point of view.</span></footer>

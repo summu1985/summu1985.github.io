@@ -1,4 +1,5 @@
 ---
+import ArticleNavigation from '../../components/ArticleNavigation.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleEngagement from '../../components/ArticleEngagement.astro';
 const title = 'Can AI Guardrails Stop an Authorized Agent from Doing the Wrong Thing?';
@@ -38,7 +39,10 @@ const body = "<p class=\"lead\">A support agent is asked to summarize a printer 
       <div class="tags pov-tags"><span>MCP</span><span>Agentic AI Security</span><span>Keycloak</span><span>Policy as Code</span></div>
       <div class="hero-actions"><a class="button primary" href="#granite">See the Granite example ↓</a><a class="button secondary" href="#reproduce">Reproduce it yourself ↓</a></div>
     </section>
+    <ArticleNavigation>
     <section class="section shell article-shell"><article class="article-copy ai-article" set:html={body} /></section>
+    
+    </ArticleNavigation>
     <ArticleEngagement title={title} question="How do you ensure your AI agents can use their tools without exceeding their authority?" newsletterHref="/#newsletter" />
   </main>
   <footer class="shell"><span>© {new Date().getFullYear()} Sumit Mukherjee</span><span>Architecture POV · AI Security</span></footer>

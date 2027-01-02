@@ -1,4 +1,5 @@
 ---
+import ArticleNavigation from '../../../components/ArticleNavigation.astro';
 import ArticleEngagement from "../../../components/ArticleEngagement.astro";
 import ArticleDiscussion from "../../../components/ArticleDiscussion.astro";
 import NewsletterSignup from '../../../components/NewsletterSignup.astro';
@@ -50,6 +51,7 @@ const articleDescription = 'An independent exploration of execution-time securit
         <span>ATLAS</span><span>Security Architecture</span><span>Adaptive Authorization</span><span>Banking Security</span><span>Cyber Resilience</span>
       </div>
     </section>
+    <ArticleNavigation>
 
     <section class="shell executive-summary" aria-labelledby="executive-summary-title">
       <div class="executive-summary-card">
@@ -80,6 +82,8 @@ const articleDescription = 'An independent exploration of execution-time securit
     </section>
 
 
+    
+    </ArticleNavigation>
     <ArticleEngagement title="Can Time Be a Security Control?" question="Where would you draw the line between transaction security and customer convenience?" newsletterHref="#newsletter" discussionUrl="https://lnkd.in/p/gfgj_Njg" />
     <ArticleDiscussion />
     <NewsletterSignup />
